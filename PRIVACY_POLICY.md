@@ -23,17 +23,20 @@
 - Your AI Provider API Key, selected language, and theme preferences are saved locally in `chrome.storage.local`.
 - Your API Key is only transmitted in the `Authorization` or query header directly to the official AI provider endpoint (`generativelanguage.googleapis.com`, `api.openai.com`, or `api.groq.com`).
 
-### C. Voice Input (Speech-to-Text) & Audio Output (Text-to-Speech)
-- Voice recognition and speech synthesis use your browser's native **Web Speech API** (`webkitSpeechRecognition` and `window.speechSynthesis`).
-- Microphone listening is only activated when you explicitly click the **🎙️ Speak (Mic)** button and stops immediately when your command finishes or when you stop it.
+### C. Voice Input, Tab Audio Capture & Local Memory (`IndexedDB`)
+- Voice commands use your browser's native **Web Speech API** (`webkitSpeechRecognition` and `window.speechSynthesis`).
+- **Tab Audio Recording (`tabCapture` & `offscreen`):** Only activated when you explicitly click **🎧 Rekam Tab**. The recorded audio is processed strictly on demand via the Groq Whisper endpoint (`api.groq.com`) or your configured Aura Cloud Proxy and is never recorded silently in the background.
+- **Local Knowledge Base (`IndexedDB`):** Saved summaries, Minutes of Meeting (MoM), follow-up Q&A history, and SHA-256 verification hashes stay strictly on your local device.
 
 ---
 
 ## 3. Permissions Justification (Chrome Web Store Compliance)
-- **`activeTab` & `tabs`:** To detect the active tab platform (e.g., GitHub, LinkedIn, Zoom Web, Google Meet, YouTube Live) and update the Side Panel context badge.
+- **`activeTab` & `tabs`:** To detect the active tab platform (e.g., GitHub, LinkedIn, Gmail, WhatsApp Web, Zoom Web, Google Meet, YouTube Live) and update the Side Panel context badge.
 - **`scripting` & `<all_urls>`:** To extract readable article text, live captions, or insert user-selected smart replies into comment/chat boxes when explicitly clicked by the user.
 - **`sidePanel`:** To display the persistent Aura AI Assistant copilot interface alongside your active tab.
-- **`storage`:** To save your language, theme, and encrypted local API key settings.
+- **`storage`:** To save your language, theme, anonymous installation device ID, license key, and local API key settings.
+- **`identity` & `identity.email`:** Used solely to bind Aura PRO licenses to the user's signed-in Chrome profile email.
+- **`tabCapture` & `offscreen`:** Used strictly when the user starts Tab Audio Recording in the Live PRO tab for Whisper meeting transcription.
 - **`contextMenus`:** To provide right-click shortcuts (*Summarize / Translate / Smart Reply*) on highlighted text.
 
 ---
